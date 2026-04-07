@@ -103,6 +103,68 @@ int main() {
         default:
             cout << "Invalid choice!\n";
         }
+*/===== MENU =====
+1. Add Student
+2. Apply Leave
+3. Display Students
+4. Check Absentees
+5. Exit
+Enter your choice: 1
+
+Enter Student ID: 101
+Enter Student Name: Raji
+
+===== MENU =====
+1. Add Student
+2. Apply Leave
+3. Display Students
+4. Check Absentees
+5. Exit
+Enter your choice: 1
+
+Enter Student ID: 102
+Enter Student Name: Arun
+
+===== MENU =====
+1. Add Student
+2. Apply Leave
+3. Display Students
+4. Check Absentees
+5. Exit
+Enter your choice: 2
+
+Enter Student ID: 101
+Enter Reason for Leave: Sick
+Leave Applied Successfully!
+
+===== MENU =====
+1. Add Student
+2. Apply Leave
+3. Display Students
+4. Check Absentees
+5. Exit
+Enter your choice: 3
+
+ID: 101
+Name: Raji
+Leave Applied: Yes
+Status: Absent
+Reason: Sick
+-------------------------
+
+ID: 102
+Name: Arun
+Leave Applied: No
+Status: Present
+-------------------------
+
+===== MENU =====
+1. Add Student
+2. Apply Leave
+3. Display Students
+4. Check Absentees
+5. Exit
+Enter your choice: 4/*
 
     } while (choice != 5);
 
