@@ -1,0 +1,110 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Student {
+public:
+    int id;
+    string name;
+    string reason;
+    bool leaveApplied;
+    bool isPresent;
+
+    void addStudent() {
+        cout << "Enter Student ID: ";
+        cin >> id;
+        cout << "Enter Student Name: ";
+        cin >> name;
+        leaveApplied = false;
+        isPresent = true;
+    }
+
+    void applyLeave() {
+        cout << "Enter Reason for Leave: ";
+        cin.ignore();
+        getline(cin, reason);
+        leaveApplied = true;
+        isPresent = false;
+        cout << "Leave Applied Successfully!\n";
+    }
+
+    void display() {
+        cout << "\nID: " << id;
+        cout << "\nName: " << name;
+        cout << "\nLeave Applied: " << (leaveApplied ? "Yes" : "No");
+        cout << "\nStatus: " << (isPresent ? "Present" : "Absent");
+
+        if (leaveApplied) {
+            cout << "\nReason: " << reason;
+        }
+
+        cout << "\n-------------------------\n";
+    }
+
+    void checkAbsent() {
+        if (!isPresent && !leaveApplied) {
+            cout << "\nAlert! Student ID " << id << " is absent without leave!\n";
+        }
+    }
+};
+
+int main() {
+    Student s[10];
+    int n = 0;
+    int choice, id;
+
+    do {
+        cout << "\n===== MENU =====\n";
+        cout << "1. Add Student\n";
+        cout << "2. Apply Leave\n";
+        cout << "3. Display Students\n";
+        cout << "4. Check Absentees\n";
+        cout << "5. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice) {
+
+        case 1:
+            if (n < 10) {
+                s[n].addStudent();
+                n++;
+            } else {
+                cout << "Limit reached!\n";
+            }
+            break;
+
+        case 2:
+            cout << "Enter Student ID: ";
+            cin >> id;
+            for (int i = 0; i < n; i++) {
+                if (s[i].id == id) {
+                    s[i].applyLeave();
+                }
+            }
+            break;
+
+        case 3:
+            for (int i = 0; i < n; i++) {
+                s[i].display();
+            }
+            break;
+
+        case 4:
+            for (int i = 0; i < n; i++) {
+                s[i].checkAbsent();
+            }
+            break;
+
+        case 5:
+            cout << "Exiting program...\n";
+            break;
+
+        default:
+            cout << "Invalid choice!\n";
+        }
+
+    } while (choice != 5);
+
+    return 0;
+}
