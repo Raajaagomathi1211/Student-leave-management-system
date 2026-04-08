@@ -103,6 +103,11 @@ int main() {
         default:
             cout << "Invalid choice!\n";
         }
+
+    } while (choice != 5);
+
+    return 0;
+}
 */===== MENU =====
 1. Add Student
 2. Apply Leave
@@ -166,7 +171,3 @@ Status: Present
 5. Exit
 Enter your choice: 4/*
 
-    } while (choice != 5);
-
-    return 0;
-}
